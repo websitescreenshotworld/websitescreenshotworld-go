@@ -25,6 +25,12 @@ type Capture struct {
 	CapturedAt     time.Time `json:"captured_at"`
 	// FinalURL is where the browser ended up, when the page redirected.
 	FinalURL string `json:"final_url"`
+	// PageTitle is the page's title, as the browser had it once the page had loaded; empty when it has
+	// none. Sent from API 1.6.0.
+	PageTitle string `json:"page_title"`
+	// PageDescription is the page's description meta tag, or its og:description when it has no other;
+	// empty when it has neither.
+	PageDescription string `json:"page_description"`
 	// MediaSHA256 is the lowercase hex SHA-256 digest of the file.
 	MediaSHA256 string `json:"media_sha256"`
 	// DownloadURL is valid for 60 minutes and reissued by every [InstantSnapService.Get].
